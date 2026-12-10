@@ -81,9 +81,15 @@ pipeline{
             post{
                 success{
                     echo "========Deploy to Production executed successfully========"
+                    mail to: "s223512028@deakin.edu.au"
+                    subject: "Deployment: Successful"
+                    body: "Deployment was successful"
                 }
                 failure{
                     echo "========Deploy to Production execution failed========"
+                    mail to: "s223512028@deakin.edu.au"
+                    subject: "Deployment: Failure"
+                    body: "Deployment was not successful"
                 }
             }
         }
